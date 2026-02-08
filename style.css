@@ -1,0 +1,40 @@
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+    background-color: #b2f802;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 10
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+    align-items: center;
+    max-width: 400px;
+    margin: 50px;
+}
+
+.container .tenor-gif-embed {
+    display: flex;
+    max-width: 400px;
+}
+
+.btn a {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: #000;
+    color: #B2F802;
+    text-decoration: none;
+    border-radius: 5px;
+    box-shadow: 0.5rem 1rem 3rem hsla(0, 0%, 0%, 0.3);
+}

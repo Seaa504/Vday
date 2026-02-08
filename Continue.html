@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day My Love!!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --envelope-width: 400px;
+            --envelope-height: 280px;
+            --border-size: 8px;
+            --border-color: #B2F802;
+            --corner-radius: 12px;
+            --animation-duration: 0.8s;
+            --envelope-bg: #ffffff;
+            --flap-color: #B2F802;
+            --text-color: #000000
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #EDD0DD 0%, #EDD0DD 100%);
+            font-family: 'Times New Roman', Times, serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: var(--envelope-width);
+            height: var(--envelope-height);
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--envelope-bg);
+            border: var(--border-size) solid var(--border-color);
+            border-radius: var(--corner-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            transition: box-shadow var(--animation-duration) ease-out;
+        }
+
+        .envelope.open {
+            box-shadow: 0 15px 50px rgba(233, 30, 99, 0.3);
+        }
+
+        .flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: calc(var(--envelope-width) / 2) solid transparent;
+            border-right: calc(var(--envelope-width) / 2) solid transparent;
+            border-top: calc(var(--envelope-height) / 2) solid var(--flap-color);
+            top: calc(var(--border-size) * -1);
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: top center;
+            transition: transform var(--animation-duration) cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .flap.open {
+            transform: translateX(-50%) rotateX(180deg);
+        }
+
+        .note {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            background: linear-gradient(135deg, #EDD0DD 0%, #EDD0DD 100%);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: opacity var(--animation-duration) ease-out, transform var(--animation-duration) ease-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .note.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .note-text {
+            color: var(--text-color);
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .note-subtext {
+            color: var(--text-color);
+            font-size: 16px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .heart-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .falling-hearts {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="flap" id="flap"></div>
+            <div class="envelope" id="envelope">
+                <div class="note" id="note">
+                    <div class="heart-icon">💕</div>
+                    <div class="note-text">Happy Valentine’s Day, my sweet girl. I’m so lucky to be the one you love and cherish, and I hope that we continue to grow and love each other for many years to come. You are my entire world, lovebug. You’re all I want, and honestly, all I’ve ever wanted. You’re perfect, princess, and I wouldn’t change a single thing about you. You’re my everything, and I love you more than words can say!</div>
+                    <div class="note-subtext">Click the envelope to close</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const envelope = document.getElementById('envelope');
+        const flap = document.getElementById('flap');
+        const note = document.getElementById('note');
+
+        let isOpen = false;
+
+        envelopeWrapper.addEventListener('click', toggleEnvelope);
+
+        function toggleEnvelope() {
+            isOpen = !isOpen;
+            
+            if (isOpen) {
+                envelope.classList.add('open');
+                flap.classList.add('open');
+                note.classList.add('open');
+            } else {
+                envelope.classList.remove('open');
+                flap.classList.remove('open');
+                note.classList.remove('open');
+            }
+        }
+
+        // Falling hearts animation
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-hearts');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animation = `fall ${heart.style.animationDuration} linear infinite`;
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), parseFloat(heart.style.animationDuration) * 1000);
+        }
+
+        setInterval(createFallingHeart, 300);
+    </script>
+</body>
+</html>
